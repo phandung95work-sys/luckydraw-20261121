@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, Download, FileSpreadsheet, Printer, RotateCcw, Trash2, Trophy, X } from 'lucide-react';
-import { Prize, WinnerRecord } from '../types';
+import { Prize, resultListRank, WinnerRecord } from '../types';
 import { exportWinnersCsv, exportWinnersExcel } from '../utils/exportWinners';
 
 interface WinnersBoardProps {
@@ -22,7 +22,7 @@ export const WinnersBoard: React.FC<WinnersBoardProps> = ({
 }) => {
   if (!open) return null;
 
-  const sortedPrizes = [...prizes].sort((a, b) => b.order - a.order);
+  const sortedPrizes = [...prizes].sort((a, b) => resultListRank(b) - resultListRank(a));
 
   return (
     <div

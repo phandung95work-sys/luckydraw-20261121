@@ -441,7 +441,7 @@ export const DrawStage: React.FC<DrawStageProps> = ({
                   : 'border-amber-200/20 bg-slate-950/60 text-slate-300 hover:border-amber-300/50 hover:text-amber-100'
               } ${isSpinning ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
             >
-              {prize.order === sortedPrizes[sortedPrizes.length - 1]?.order ? (
+              {prize.id === 'prize-dac-biet' ? (
                 <Crown className="h-3 w-3 text-amber-300" />
               ) : (
                 <Award className="h-3 w-3 text-amber-300/80" />

@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { Prize, WinnerRecord } from '../types';
+import { Prize, resultListRank, WinnerRecord } from '../types';
 
 const HEADERS = [
   'STT',
@@ -74,7 +74,7 @@ export function exportWinnersExcel(winners: WinnerRecord[], prizes: Prize[]) {
   ];
   XLSX.utils.book_append_sheet(wb, allSheet, 'Tất cả');
 
-  const sortedPrizes = [...prizes].sort((a, b) => b.order - a.order);
+  const sortedPrizes = [...prizes].sort((a, b) => resultListRank(b) - resultListRank(a));
   for (const prize of sortedPrizes) {
     const list = winners.filter((w) => w.prizeId === prize.id);
     if (list.length === 0) continue;

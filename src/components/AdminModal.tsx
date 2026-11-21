@@ -33,6 +33,7 @@ import { parseParticipantsFromExcel } from '../utils/excelImport';
 import {
   deptPool,
   GUEST_POOL,
+  AGRIBANK_POOL,
   INTERNAL_UNITS,
   isPersonPin,
   poolLabel,
@@ -1054,6 +1055,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white outline-none focus:border-amber-300 disabled:opacity-50"
                               >
                                 <option value="">🎲 Ngẫu nhiên (mọi người còn lại)</option>
+                                <option value={AGRIBANK_POOL}>Cán bộ Agribank (4 đơn vị)</option>
                                 <option value={GUEST_POOL}>Khách mời (ngoài 4 đơn vị Agribank)</option>
                                 {INTERNAL_UNITS.map((unit) => (
                                   <option key={unit} value={deptPool(unit)}>

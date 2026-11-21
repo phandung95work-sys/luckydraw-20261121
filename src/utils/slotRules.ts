@@ -9,6 +9,7 @@ export const INTERNAL_UNITS = [
 ] as const;
 
 export const GUEST_POOL = 'pool:guests';
+export const AGRIBANK_POOL = 'pool:agribank';
 export const DEPT_POOL_PREFIX = 'pool:dept:';
 
 export function deptPool(department: string): string {
@@ -27,6 +28,7 @@ function isPoolRule(value: string | null | undefined): value is string {
 export function poolLabel(value: string | null | undefined): string | null {
   if (!isPoolRule(value)) return null;
   if (value === GUEST_POOL) return 'Khách mời';
+  if (value === AGRIBANK_POOL) return 'Cán bộ Agribank';
   if (value.startsWith(DEPT_POOL_PREFIX)) return value.slice(DEPT_POOL_PREFIX.length);
   return null;
 }
@@ -35,6 +37,9 @@ export function matchesPool(department: string, rule: string | null | undefined)
   if (!isPoolRule(rule)) return true;
   if (rule === GUEST_POOL) {
     return !(INTERNAL_UNITS as readonly string[]).includes(department);
+  }
+  if (rule === AGRIBANK_POOL) {
+    return (INTERNAL_UNITS as readonly string[]).includes(department);
   }
   if (rule.startsWith(DEPT_POOL_PREFIX)) {
     return department === rule.slice(DEPT_POOL_PREFIX.length);

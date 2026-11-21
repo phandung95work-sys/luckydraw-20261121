@@ -13,7 +13,8 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { AppState, WinnerRecord } from './types';
-import { DEFAULT_APP_STATE } from './data/defaultData';
+import { DEFAULT_APP_STATE, DEFAULT_PRIZES } from './data/defaultData';
+import { AGRIBANK_POOL } from './utils/slotRules';
 import { ceremonyAudio } from './audio/ceremonyAudio';
 import { CosmicBackdrop } from './components/CosmicBackdrop';
 import { BrandHeader } from './components/BrandHeader';
@@ -24,12 +25,31 @@ import { exportWinnersExcel } from './utils/exportWinners';
 
 const STORAGE_KEY = 'agribank_gala_luckydraw_v20_giai_nhi_2';
 
+function withSupplementaryPrize(state: AppState): AppState {
+  const extra = DEFAULT_PRIZES.find((prize) => prize.id === 'prize-phu');
+  if (!extra) return state;
+  const prizes = state.prizes.some((prize) => prize.id === extra.id)
+    ? state.prizes
+    : [...state.prizes, extra];
+  const current = state.riggedAssignments['prize-phu'];
+  const pin =
+    !current || current.length === 0 || current[0] === null ? [AGRIBANK_POOL] : current;
+  return {
+    ...state,
+    prizes,
+    riggedAssignments: {
+      ...state.riggedAssignments,
+      'prize-phu': pin,
+    },
+  };
+}
+
 function loadInitialState(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_APP_STATE;
     const parsed = JSON.parse(raw) as Partial<AppState>;
-    return {
+    return withSupplementaryPrize({
       participants:
         Array.isArray(parsed.participants) && parsed.participants.length > 0
           ? parsed.participants
@@ -42,7 +62,7 @@ function loadInitialState(): AppState {
       riggedAssignments: parsed.riggedAssignments ?? {},
       audio: { ...DEFAULT_APP_STATE.audio, ...(parsed.audio ?? {}) },
       settings: { ...DEFAULT_APP_STATE.settings, ...(parsed.settings ?? {}) },
-    };
+    });
   } catch {
     return DEFAULT_APP_STATE;
   }

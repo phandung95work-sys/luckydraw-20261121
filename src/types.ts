@@ -14,6 +14,11 @@ export function giftForSlot(prize: Prize, slotIndex: number): string {
   return prize.slotGifts?.[slotIndex] || prize.giftName;
 }
 
+/** Thứ tự trên bảng kết quả: Giải phụ đứng ngay sau Giải Đặc biệt. */
+export function resultListRank(prize: Prize): number {
+  return prize.id === 'prize-phu' ? 4.5 : prize.order;
+}
+
 export interface Prize {
   id: string;
   name: string;
@@ -46,6 +51,7 @@ export interface WinnerRecord {
  * - null: random among everyone still eligible
  * - participant id: that exact person
  * - "pool:guests": random guest outside the four Agribank units
+ * - "pool:agribank": random person inside the four Agribank units
  * - "pool:dept:<department>": random inside that department
  */
 export type RiggedAssignments = Record<string, (string | null)[]>;

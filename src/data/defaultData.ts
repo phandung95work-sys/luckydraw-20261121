@@ -1,5 +1,5 @@
 import { AppState, Participant, Prize, RiggedAssignments } from '../types';
-import { deptPool, GUEST_POOL } from '../utils/slotRules';
+import { AGRIBANK_POOL, deptPool, GUEST_POOL } from '../utils/slotRules';
 /** Danh sách 116 người ăn tối Gala (đã loại BLĐ + một số TT CNTT). */
 const EVENT_PARTICIPANT_ROWS: Participant[] = [
   { id: 'p-dt-001', code: 'DT-001', name: 'Nguyễn Xuân Trường', department: 'F5 Networks', eligible: true },
@@ -269,6 +269,15 @@ export const DEFAULT_PRIZES: Prize[] = [
     colorAccent: 'gold',
     order: 5,
   },
+  {
+    id: 'prize-phu',
+    name: 'GIẢI PHỤ',
+    giftName: 'Máy tính Dell',
+    quantity: 1,
+    spinMode: 'single',
+    colorAccent: 'sapphire',
+    order: 6,
+  },
 ];
 
 /**
@@ -276,6 +285,7 @@ export const DEFAULT_PRIZES: Prize[] = [
  * Giải Nhì: 2 vợt. Suất đầu của Nguyễn Văn Tùng, Trung tâm CNTT. Suất sau ngẫu nhiên.
  * Giải Nhất: 2 lượt. Máy in HP 139fnw của Trương Tuấn Thành, rồi máy scan HP ngẫu nhiên.
  * Giải Đặc biệt: 2 lượt. Điện thoại đầu của Trần Thị Lệ Dung, điện thoại sau ngẫu nhiên.
+ * Giải Phụ: 1 máy tính Dell, quay sau Giải Đặc biệt, chỉ cán bộ Agribank.
  * Giải Ba: 4 đơn vị nội bộ, lượt cuối là khách mời ngoài cả 4 đơn vị đó.
  */
 export const DEFAULT_RIGGED_ASSIGNMENTS: RiggedAssignments = {
@@ -289,6 +299,7 @@ export const DEFAULT_RIGGED_ASSIGNMENTS: RiggedAssignments = {
   'prize-nhi': ['p-ag-033', null],
   'prize-nhat': ['p-dt-017', null],
   'prize-dac-biet': ['p-ag-010', null],
+  'prize-phu': [AGRIBANK_POOL],
 };
 
 export const DEFAULT_APP_STATE: AppState = {
